@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+    <h1>Sign In</h1>
+    <p class="muted">Member login. Admins use the admin login page.</p>
+</section>
+
+<section class="card narrow">
+    <form method="post" class="form">
+        <label>
+            Username
+            <input type="text" name="username" autocomplete="username" required>
+        </label>
+        <label>
+            Password
+            <input type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <button type="submit">Login</button>
+    </form>
+    <div class="form-links">
+        <a href="{{ url_for('register') }}">Create a member account</a>
+        <a href="{{ url_for('admin_login') }}">Admin login</a>
+    </div>
+</section>
+{% endblock %}

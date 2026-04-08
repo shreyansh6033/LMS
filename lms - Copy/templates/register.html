@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+    <h1>Create Account</h1>
+    <p class="muted">Member registration only.</p>
+</section>
+
+<section class="card narrow">
+    <form method="post" class="form">
+        <label>
+            Username
+            <input type="text" name="username" autocomplete="username" required>
+        </label>
+        <label>
+            Password
+            <input type="password" name="password" autocomplete="new-password" required>
+        </label>
+        <button type="submit">Create Account</button>
+    </form>
+    <div class="form-links">
+        <a href="{{ url_for('login') }}">Back to login</a>
+    </div>
+</section>
+{% endblock %}

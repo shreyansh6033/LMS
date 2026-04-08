@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+    <h1>Admin Sign In</h1>
+    <p class="muted">Restricted to administrators. Uses Firebase authentication.</p>
+</section>
+
+<section class="card narrow">
+    <form method="post" class="form" id="firebase-admin-form">
+        <label>
+            Gmail
+            <input type="email" name="email" id="admin-email" autocomplete="username" required>
+        </label>
+        <label>
+            Password
+            <input type="password" name="password" id="admin-password" autocomplete="current-password" required>
+        </label>
+        <input type="hidden" name="id_token" id="id_token">
+        <button type="submit">Login as Admin</button>
+    </form>
+    <div class="form-links">
+        <a href="{{ url_for('login') }}">Member login</a>
+    </div>
+</section>
+
+<script id="firebase-config" type="application/json">{{ firebase_config | tojson }}</script>
+<script type="module" src="{{ url_for('static', filename='firebase.js') }}"></script>
+{% endblock %}

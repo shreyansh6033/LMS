@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+    <h1>Issue a Book</h1>
+    <p class="muted">Choose an available book and due date length. Pre-bookings get priority.</p>
+</section>
+
+<section class="card">
+    <form method="post" class="form">
+        <label>
+            Book
+            <select name="book_id" required>
+                <option value="">Select a book</option>
+                {% for book in books %}
+                    <option value="{{ book.id }}">{{ book.title }}{% if book.author %} by {{ book.author }}{% endif %}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>
+            Days to borrow (1-30)
+            <input type="number" name="days" min="1" max="30" value="7" required>
+        </label>
+
+        <button type="submit">Issue Book</button>
+    </form>
+</section>
+{% endblock %}

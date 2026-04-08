@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+    <h1>Admin Dashboard</h1>
+    <p class="muted">Manage users, books, and alerts.</p>
+</section>
+
+<section class="grid">
+    <div class="card">
+        <h2>Add User</h2>
+        <form method="post" action="{{ url_for('admin_create_user') }}" class="form">
+            <label>
+                Username
+                <input type="text" name="username" required>
+            </label>
+            <label>
+                Password
+                <input type="password" name="password" required>
+            </label>
+            <label>
+                Role
+                <select name="role">
+                    <option value="member">Member</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </label>
+            <button type="submit">Create User</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Add Book</h2>
+        <form method="post" action="{{ url_for('admin_add_book') }}" class="form">
+            <label>
+                Title
+                <input type="text" name="title" required>
+            </label>
+            <label>
+                Author
+                <input type="text" name="author">
+            </label>
+            <button type="submit">Add Book</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Users</h2>
+        {% if users %}
+            <ul class="list">
+                {% for user in users %}
+                    <li>
+                        <span class="title">{{ user.username }}</span>
+                        <span class="meta">Role: {{ user.role }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="empty">No users found.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Books</h2>
+        {% if books %}
+            <ul class="list">
+                {% for book in books %}
+                    <li>
+                        <span class="title">{{ book.title }}</span>
+                        <span class="meta">{{ book.author or "Unknown author" }}</span>
+                        <span class="chip {{ 'ok' if book.available else 'warn' }}">
+                            {{ "Available" if book.available else "Issued" }}
+                        </span>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="empty">No books found.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Pre-Bookings</h2>
+        {% if reservations %}
+            <ul class="list">
+                {% for reservation in reservations %}
+                    <li>
+                        <span class="title">{{ reservation.book.title }}</span>
+                        <span class="meta">Student: {{ reservation.user.username }}</span>
+                        <span class="meta">Requested {{ reservation.request_date }}</span>
+                        <span class="chip {{ 'ok' if reservation.status == 'fulfilled' else 'warn' }}">
+                            {{ reservation.status|capitalize }}
+                        </span>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="empty">No reservations yet.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

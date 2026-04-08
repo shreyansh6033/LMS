@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+    <h1>Return a Book</h1>
+    <p class="muted">Select an issued book to mark as returned.</p>
+</section>
+
+<section class="card">
+    <form method="post" class="form">
+        <label>
+            Issued Book
+            <select name="issue_id" required>
+                <option value="">Select a book</option>
+                {% for issue in issues %}
+                    <option value="{{ issue.id }}">
+                        {{ issue.book.title }} (Due {{ issue.due_date }})
+                    </option>
+                {% endfor %}
+            </select>
+        </label>
+        <button type="submit">Return Book</button>
+    </form>
+</section>
+{% endblock %}

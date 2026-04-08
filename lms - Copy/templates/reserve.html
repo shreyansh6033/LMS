@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+    <h1>Pre-Book a Title</h1>
+    <p class="muted">Reserve unavailable books and get priority when they return.</p>
+</section>
+
+<section class="grid">
+    <div class="card">
+        <h2>Reserve a Book</h2>
+        <form method="post" action="{{ url_for('reserve_book') }}" class="form">
+            <label>
+                Select an unavailable book
+                <select name="book_id" required>
+                    <option value="">Choose a title</option>
+                    {% for book in books %}
+                        {% if not book.available %}
+                            <option value="{{ book.id }}">{{ book.title }}{% if book.author %} — {{ book.author }}{% endif %}</option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+            </label>
+            <button type="submit">Pre-Book</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>My Reservations</h2>
+        {% if reservations %}
+            <ul class="list">
+                {% for reservation in reservations %}
+                    <li>
+                        <span class="title">{{ reservation.book.title }}</span>
+                        <span class="meta">Requested {{ reservation.request_date }}</span>
+                        <span class="chip {{ 'ok' if reservation.status == 'fulfilled' else 'warn' }}">
+                            {{ reservation.status|capitalize }}
+                        </span>
+                        {% if reservation.status == "pending" %}
+                            <form method="post" action="{{ url_for('cancel_reservation') }}">
+                                <input type="hidden" name="reservation_id" value="{{ reservation.id }}">
+                                <button type="submit" class="ghost">Cancel</button>
+                            </form>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="empty">No reservations yet.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

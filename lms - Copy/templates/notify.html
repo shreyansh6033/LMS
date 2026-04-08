@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+    <h1>Notifications</h1>
+    <p class="muted">Due-date reminders update automatically when you visit.</p>
+    {% if current_user.is_admin %}
+        <form method="post" action="{{ url_for('generate_notifications') }}">
+            <button type="submit" class="ghost">Generate Due-Date Alerts</button>
+        </form>
+    {% endif %}
+</section>
+
+<section class="grid">
+    <div class="card">
+        <h2>Active Issues</h2>
+        {% if issues %}
+            <ul class="list">
+                {% for issue in issues %}
+                    <li>
+                        <span class="title">{{ issue.book.title }}</span>
+                        <span class="meta">Due {{ issue.due_date }}</span>
+                        <span class="chip {{ 'warn' if issue.days_left <= 2 else 'ok' }}">
+                            {{ issue.days_left }} day(s) left
+                        </span>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="empty">No active issues.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Alerts</h2>
+        {% if notifications %}
+            <ul class="list">
+                {% for note in notifications %}
+                    <li>
+                        <span class="title">{{ note.message }}</span>
+                        <span class="meta">{{ note.created_at.strftime("%Y-%m-%d %H:%M") }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="empty">No notifications yet.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
